@@ -62,7 +62,6 @@ def secrets = [
 ]
 def branchesToSync = ['demo', 'perftest']
 def pipelineConf = new AppPipelineConfig()
-pipelineConf = config
 pipelineConf.vaultSecrets = secrets
 
 withPipeline(type, product, component) {
