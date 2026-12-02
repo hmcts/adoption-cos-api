@@ -63,16 +63,10 @@ def secrets = [
 def branchesToSync = ['demo', 'perftest']
 def pipelineConf = new AppPipelineConfig()
 pipelineConf.vaultSecrets = secrets
-pipelineConf.fortifyVaultName= 'adoption-aat'
-
-def vaultOverrides = [
-  'preview': 'aat',
-]
 
 withPipeline(type, product, component) {
   enableAksStagingDeployment()
   disableLegacyDeployment()
-  overrideVaultEnvironments(vaultOverrides)
   loadVaultSecrets(secrets)
   syncBranchesWithMaster(branchesToSync)
   enableSlackNotifications('#adoption-tech')
@@ -217,6 +211,7 @@ withPipeline(type, product, component) {
     env.DEFINITION_STORE_URL_BASE = "https://ccd-definition-store-adoption-cos-api-pr-${CHANGE_ID}.preview.platform.hmcts.net"
     env.CASE_DATA_STORE_BASEURL = "https://ccd-data-store-api-adoption-cos-api-pr-${CHANGE_ID}.preview.platform.hmcts.net"
     env.CITIZEN_UPDATE_CASE_STATE_ENABLED=true
+    pipelineConf.fortifyVaultName= 'adoption-aat'
 
     setCommonEnvVariables()
   }
