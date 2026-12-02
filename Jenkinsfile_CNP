@@ -63,15 +63,16 @@ def secrets = [
 def branchesToSync = ['demo', 'perftest']
 def pipelineConf = new AppPipelineConfig()
 pipelineConf.vaultSecrets = secrets
+pipelineConf.fortifyVaultName= 'adoption-aat'
 
 def vaultOverrides = [
   'preview': 'aat',
 ]
 
 withPipeline(type, product, component) {
-  overrideVaultEnvironments(vaultOverrides)
   enableAksStagingDeployment()
   disableLegacyDeployment()
+  overrideVaultEnvironments(vaultOverrides)
   loadVaultSecrets(secrets)
   syncBranchesWithMaster(branchesToSync)
   enableSlackNotifications('#adoption-tech')
