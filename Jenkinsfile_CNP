@@ -62,9 +62,11 @@ def secrets = [
 ]
 def branchesToSync = ['demo', 'perftest']
 def pipelineConf = new AppPipelineConfig()
+
 pipelineConf.vaultSecrets = secrets
 
 withPipeline(type, product, component) {
+  pipelineConf = config
   enableAksStagingDeployment()
   disableLegacyDeployment()
   loadVaultSecrets(secrets)
