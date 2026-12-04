@@ -64,12 +64,16 @@ def branchesToSync = ['demo', 'perftest']
 def pipelineConf = new AppPipelineConfig()
 pipelineConf.vaultSecrets = secrets
 
-withPipeline(type, product, component) {
+def vaultOverrides = [
+  'preview': 'aat',
+]
 
+withPipeline(type, product, component) {
   pipelineConf = config;
-  loadVaultSecrets(secrets)
   enableAksStagingDeployment()
   disableLegacyDeployment()
+  overrideVaultEnvironments(vaultOverrides)
+  loadVaultSecrets(secrets)
   syncBranchesWithMaster(branchesToSync)
   enableSlackNotifications('#adoption-tech')
   enableHighLevelDataSetup()
@@ -205,8 +209,8 @@ withPipeline(type, product, component) {
   onPR {
 
     //env.NODE_TLS_REJECT_UNAUTHORIZED = "0";
-    pipelineConf.fortifyVaultName= 'adoption-aat'
-    env.ENV = 'preview'
+    pipelineConf.fortifyVaultName= "adoption-aat"
+    env.ENVIRONMENT="preview"
     env.CASE_API_URL = "http://adoption-cos-api-pr-${CHANGE_ID}-java"
     env.CCD_DEF_NAME = "preview"
     env.PACT_BROKER_FULL_URL = 'https://pact-broker.platform.hmcts.net'
