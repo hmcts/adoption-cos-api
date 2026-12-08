@@ -1,5 +1,4 @@
-# Adoption Case Orchestration Service API [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
-
+# Adoption Case Orchestration Service API [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT
 This API handles callbacks from CCD for the ADOPTION case type.
 
 ## Contents
@@ -26,7 +25,6 @@ This API handles callbacks from CCD for the ADOPTION case type.
 ## Overview
 
 
-
                         ┌─────────────────┐
                         │                 │
                         │ADOPTION-COS-API │
@@ -45,7 +43,6 @@ This API handles callbacks from CCD for the ADOPTION case type.
           │ ADOPTION-WEB    │        │       XUI       │
           │                 │        │                 │
           └─────────────────┘        └─────────────────┘
-
 
 ## Prerequisites
 
@@ -162,7 +159,6 @@ Password can be found in Kubernetes Services -> preview environment -> workloads
 To view the databases:
 `kubectl get flexibleserversdatabases -n adoption`
 
-
 ### Local Database
 
 Prerequisites: cftLib is running
@@ -205,7 +201,6 @@ To generate the CCD JSON files from the Java Model run the following from the ro
 
     ./gradlew generateTypeScript
 
-
 ## Additional Information
 
 ### Gradle Plugins
@@ -229,7 +224,6 @@ The project contains the following plugins:
   ```bash
     ./gradlew jacocoTestReport
   ```
-
   The report will be created in build/reports subdirectory in your project directory.
 
 * io.spring.dependency-management
