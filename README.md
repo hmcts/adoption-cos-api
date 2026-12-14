@@ -10,14 +10,14 @@ This API handles callbacks from CCD for the ADOPTION case type.
   - [Building the Application](#building-the-application)
   - [Running the Application Locally with CCD and XUI](#running-the-application-locally-with-ccd-and-xui)
   - [Running the Application Using Docker](#running-the-application-using-docker)
-- [Databases](#databases)
-  - [Connect to Preview Database](#connect-to-preview-database)
-  - [Local Database](#local-database)
 - [Development](#development)
   - [Code Quality](#code-quality)
   - [Generate CCD Excel Spreadsheet](#generate-ccd-excel-spreadsheet)
   - [Generate CCD JSON Files](#generate-ccd-json-files)
   - [Generate TypeScript Definitions for CCD Definition](#generate-typescript-definitions-for-ccd-definition)
+- [Databases](#databases)
+  - [Connect to Preview Database](#connect-to-preview-database)
+  - [Local Database](#local-database)
 - [Additional Information](#additional-information)
   - [Gradle Plugins](#gradle-plugins)
 - [License](#license)
@@ -84,7 +84,8 @@ To build the project execute the following command:
 
     `docker ps`
 
-3. Then log in to the Azure Container Registry (you will need to get the subscription ID from another dev):
+3. Then log in to the Azure Container Registry.
+You will need to get the subscription ID from another dev or the Azure portal (DCD-CNP-DEV):
 
     `az acr login --name hmctsprod --subscription [SUBSCRIPTION ID]`
 
@@ -116,7 +117,7 @@ If you see any errors then you need to recreate the test account using `curl` as
      }'
 ```
 
-### Running the API Service
+### Running the service in Docker
 
 Create the image of the application by executing the following command:
 
@@ -140,34 +141,6 @@ The application exposes health endpoint (http://localhost:4550/health):
 You should get a response similar to this:
 
     {"status":"UP","diskSpace":{"status":"UP","total":249644974080,"free":137188298752,"threshold":10485760}}
-
-## Databases
-
-### Connect to Preview Database
-
-Hostname = adoption-preview.postgres.database.azure.com
-Port = 5432
-Database Name = pr-<number>-data-store
-Username = hmcts
-SSL (Parameters) =  require
-
-Password can be found in Kubernetes Services -> preview environment -> workloads
--> select deployment name adoption-cos-api-pr-<number>-ccd-data-store-api
--> select pod -> select container (overview) -> environment variables tab
--> click postgres link for DATA_STORE_DB_PASSWORD -> click eye to decrypt
-
-To view the databases:
-`kubectl get flexibleserversdatabases -n adoption`
-
-### Local Database
-
-Prerequisites: cftLib is running
-
-Database: postgres
-User: postgres
-Password: postgres
-Hostname: localhost
-Port: probably 6432 but check Docker Desktop → cftlib → shared-database
 
 ## Development
 
@@ -200,6 +173,34 @@ To generate the CCD JSON files from the Java Model run the following from the ro
 ### Generate TypeScript definitions for CCD definition
 
     ./gradlew generateTypeScript
+
+## Databases
+
+### Connect to Preview Database
+
+Hostname = adoption-preview.postgres.database.azure.com
+Port = 5432
+Database Name = pr-<number>-data-store
+Username = hmcts
+SSL (Parameters) =  require
+
+Password can be found in Kubernetes Services -> preview environment -> workloads
+-> select deployment name adoption-cos-api-pr-<number>-ccd-data-store-api
+-> select pod -> select container (overview) -> environment variables tab
+-> click postgres link for DATA_STORE_DB_PASSWORD -> click eye to decrypt
+
+To view the databases:
+`kubectl get flexibleserversdatabases -n adoption`
+
+### Local Database
+
+Prerequisites: cftLib is running
+
+Database: postgres
+User: postgres
+Password: postgres
+Hostname: localhost
+Port: probably 6432 but check Docker Desktop → cftlib → shared-database
 
 ## Additional Information
 
