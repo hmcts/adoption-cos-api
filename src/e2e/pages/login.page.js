@@ -3,19 +3,20 @@ const { I } = inject();
 const baseUrl = config.baseUrl;
 module.exports = {
   fields: {
-      username: '#username',
+      email: '#email',
       password: '#password',
-      submitButton: 'input[value="Sign in"]',
+      continueButton: 'button[type="submit"]'
     },
 
   async loginToExUI(user) {
     console.log('login page signIn');
    // await I.retry(3).goToPage(baseUrl);
-    await I.retry(3).waitForSelector(this.fields.username,60);
-    await I.retry(3).fillField(this.fields.username, user.email);
+    await I.retry(3).waitForSelector(this.fields.email,60);
+    await I.retry(3).fillField(this.fields.email, user.email);
+    await I.retry(3).click(this.fields.continueButton);
+    await I.retry(3).waitForSelector(this.fields.password,60);
     await I.retry(3).fillField(this.fields.password, user.password);
-    await I.retry(3).waitForSelector(this.fields.submitButton);
-    await I.retry(3).click(this.fields.submitButton);
+    await I.retry(3).click(this.fields.continueButton);
     await I.wait(5);
   },
 
