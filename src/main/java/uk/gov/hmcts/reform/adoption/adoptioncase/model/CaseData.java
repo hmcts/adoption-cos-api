@@ -53,7 +53,8 @@ public class CaseData {
      * then could be removed from Java code safely
      */
     @JsonUnwrapped
-    private DeprecatedFields deprecatedFields;
+    @Builder.Default
+    private DeprecatedFields deprecatedFields = new DeprecatedFields();
 
     @CCD(
         label = "Applying with",
