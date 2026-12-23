@@ -8,6 +8,7 @@ module.exports = {
     jurisdiction: '#wb-jurisdiction',
     caseType: '#wb-case-type',
     caseState: '#wb-case-state',
+    unselectAllCaseState: '#wb-case-state-unselect-all',
     evidenceHandled: '#evidenceHandled_Yes',
     evidenceNotHandled: '#evidenceHandled_No',
     caseNumber: '#hyphenatedCaseRef',
@@ -105,7 +106,11 @@ module.exports = {
     I.waitForVisible(this.fields.jurisdiction, 30);
     I.selectOption(this.fields.jurisdiction, config.definition.jurisdictionFullDesc);
     I.selectOption(this.fields.caseType, config.definition.caseTypeFullDesc);
-    I.selectOption(this.fields.caseState, state);
+    const isDisabled = I.grabAttributeFrom(this.fields.unselectAllCaseState, 'disabled');
+    if (!isDisabled) {
+      I.click(this.fields.unselectAllCaseState);
+    }
+
   },
 
   locateCase(caseId) {

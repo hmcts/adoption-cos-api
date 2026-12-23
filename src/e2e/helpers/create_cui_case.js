@@ -21,23 +21,20 @@ module.exports.createCase = async () => {
     });
 
     let newUser = {
-        "forename": "User",
-        "surname": "Test",
         "password": "AdoptionPassword@123",
-        "roles": [
-          { "code": "caseworker" },
-          { "code": "caseworker-adoption-caseworker" },
-          { "code": "caseworker-adoption" },
-          { "code": "citizen" }
-        ]
+        "user":{
+          "forename": "User",
+          "surname": "Test",
+          "roleNames": ["caseworker", "caseworker-adoption-caseworker", "caseworker-adoption", "citizen"]
+        }
     };
 
-    newUser.email = `adop-test.${Date.now()}@mailinator.com`;
+    newUser.user.email = `adop-test.${Date.now()}@mailinator.com`;
 
     try {
         let s2sAuthRequest = await Axios.post(`${s2sUrl}/lease`, { "microservice": process.env.ADOPTION_WEB_MICROSERVICE, "oneTimePassword": oneTimePassword }, { httpsAgent: agent });
         s2sAuth = s2sAuthRequest.data;
-        let createdAccount = await Axios.post(`${idamUrl}/testing-support/accounts`, newUser, { httpsAgent: agent });
+        let createdAccount = await Axios.post(`${idamUrl}/test/idam/users`, newUser, { httpsAgent: agent });
         let idamData = `username=${newUser.email}&password=${newUser.password}&client_id=${clientId}&client_secret=${idamSecret}&grant_type=password&redirect_uri=${callbackUrl}&scope=openid%20profile%20roles`;
         let idamAccess = await Axios.post(`${idamUrl}/o/token`, idamData, { httpsAgent: agent });
         let idamToken = idamAccess.data.access_token;
