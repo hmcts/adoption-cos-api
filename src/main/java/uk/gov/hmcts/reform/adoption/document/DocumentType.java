@@ -12,18 +12,22 @@ public enum DocumentType implements HasLabel {
     @JsonProperty("birthOrAdoptionCertificate")
     BIRTH_OR_ADOPTION_CERTIFICATE("birthOrAdoptionCertificate"),
 
+    @Deprecated
     @JsonProperty("deathCertificate")
     DEATH_CERTIFICATE("deathCertificate"),
 
     @JsonProperty("applicationLASummaryEn")
     APPLICATION_LA_SUMMARY_EN("applicationLASummaryEn"),
 
+    @Deprecated
     @JsonProperty("finalAdoptionOrderA76En")
     FINAL_ADOPTION_ORDER_A76_EN("finalAdoptionOrderA76En"),
 
+    @Deprecated
     @JsonProperty("manageHearingNoticesA90En")
     MANAGE_HEARING_NOTICES_A90_EN("manageHearingNoticesA90En"),
 
+    @Deprecated
     @JsonProperty("seekFurtherInformationEn")
     SEEK_FURTHER_INFORMATION_EN("seekFurtherInformationEn"),
 
