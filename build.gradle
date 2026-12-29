@@ -15,9 +15,6 @@ plugins {
 group = 'uk.gov.hmcts'
 version = '0.0.1'
 
-def mirrorHost = System.env.NONPROD_SUBSCRIPTION_NAME == "sandbox" ? "artifactory.sandbox" : "artifactory"
-def mirrorUrl = "https://${mirrorHost}.platform.hmcts.net/artifactory/maven-remotes"
-
 application {
   mainClass = 'uk.gov.hmcts.reform.adoption.Application'
 }
@@ -252,15 +249,7 @@ dependencyManagement {
 repositories {
   mavenLocal()
   mavenCentral()
-  maven {
-    url 'https://pkgs.dev.azure.com/hmcts/Artifacts/_packaging/hmcts-lib/maven/v1'
-  }
-  maven {
-    url "https://repo.spring.io/milestone"
-  }
-  maven {
-    url mirrorUrl
-  }
+  maven {url = 'https://pkgs.dev.azure.com/hmcts/Artifacts/_packaging/hmcts-lib/maven/v1' }
 }
 
 def versions = [
