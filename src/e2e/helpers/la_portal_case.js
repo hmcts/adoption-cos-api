@@ -3,6 +3,7 @@ const otplib = require('otplib');
 const https = require('https');
 const utils = require('../utils/utils.js');
 const cui = require('./create_cui_case.js');
+const idamHelper = require('./idam_helper.js');
 
 const laPortalCase = async (caseId) => {
 
@@ -15,8 +16,8 @@ const laPortalCase = async (caseId) => {
     const oneTimePassword = otplib.authenticator.generate(s2sSecret);
     const callbackUrl = "http://localhost:3001/receiver";
     let s2sAuth;
-  
-    const agent = new https.Agent({  
+
+    const agent = new https.Agent({
       rejectUnauthorized: false
     });
 
@@ -35,22 +36,19 @@ const laPortalCase = async (caseId) => {
     newUser.email = `adop-test.${Date.now()}@mailinator.com`;
 
     try {
-        let s2sAuthRequest = await Axios.post(`${s2sUrl}/lease`, { "microservice": process.env.ADOPTION_WEB_MICROSERVICE, oneTimePassword }, { httpsAgent: agent });
-        s2sAuth = s2sAuthRequest.data;
-        let idamData = `username=${process.env.IDAM_SYSTEM_UPDATE_USERNAME}&password=${process.env.IDAM_SYSTEM_UPDATE_PASSWORD}&client_id=${clientId}&client_secret=${idamSecret}&grant_type=password&redirect_uri=${callbackUrl}&scope=openid%20profile%20roles`;
-        let idamAccess = await Axios.post(`${idamUrl}/o/token`, idamData, { httpsAgent: agent });
-        let idamToken = idamAccess.data.access_token;
+        let headers = new Headers();
+        headers.append('Accept',  '*/*');
+        headers.append('Content-Type', 'application/json');
+        headers.append('experimental', 'true');
+        await idamHelper.setAdoptionWebIdamHeaders(headers, {
+          email: process.env.IDAM_SYSTEM_UPDATE_USERNAME,
+          password: process.env.IDAM_SYSTEM_UPDATE_PASSWORD
+        });
 
         axiosClient = Axios.create({
             baseURL: url,
-            headers: {
-                Authorization: 'Bearer ' + idamToken,
-                ServiceAuthorization: s2sAuth,
-                experimental: 'true',
-                Accept: '*/*',
-                'Content-Type': 'application/json',
-            },
-            httpsAgent: new https.Agent({  
+            headers: headers,
+            httpsAgent: new https.Agent({
               rejectUnauthorized: false
             })
         });
@@ -74,6 +72,10 @@ const laPortalCase = async (caseId) => {
 
 module.exports.createCompleteCase = async () => {
   const caseId = await cui.createCase();
-  await laPortalCase(caseId);
-  return caseId;
+  try {
+    await laPortalCase(caseId);
+    return caseId;
+  } catch (err) {
+    console.log("LA could not submit case")
+  }
 }
