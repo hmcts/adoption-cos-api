@@ -15,8 +15,8 @@ module.exports.createCase = async () => {
     const callbackUrl = "http://localhost:3001/receiver";
     let s2sAuth;
     let caseId;
-  
-    const agent = new https.Agent({  
+
+    const agent = new https.Agent({
       rejectUnauthorized: false
     });
 
@@ -35,9 +35,13 @@ module.exports.createCase = async () => {
         let s2sAuthRequest = await Axios.post(`${s2sUrl}/lease`, { "microservice": process.env.ADOPTION_WEB_MICROSERVICE, "oneTimePassword": oneTimePassword }, { httpsAgent: agent });
         s2sAuth = s2sAuthRequest.data;
         let createdAccount = await Axios.post(`${idamUrl}/test/idam/users`, newUser, { httpsAgent: agent });
+
+        console.log("Test account created");
         let idamData = `username=${newUser.email}&password=${newUser.password}&client_id=${clientId}&client_secret=${idamSecret}&grant_type=password&redirect_uri=${callbackUrl}&scope=openid%20profile%20roles`;
         let idamAccess = await Axios.post(`${idamUrl}/o/token`, idamData, { httpsAgent: agent });
         let idamToken = idamAccess.data.access_token;
+
+        console.log("Test account logged in");
 
         let axiosClient = Axios.create({
             baseURL: url,
@@ -48,13 +52,13 @@ module.exports.createCase = async () => {
                 Accept: '*/*',
                 'Content-Type': 'application/json',
             },
-            httpsAgent: new https.Agent({  
+            httpsAgent: new https.Agent({
               rejectUnauthorized: false
             })
         });
 
         let event = { id: "citizen-create-application" };
-      
+
         data = {
             applicant1FirstName: "Will",
             applicant1LastName: "Smith",
@@ -70,6 +74,8 @@ module.exports.createCase = async () => {
             event_token: token,
         });
         caseId = response.data.id;
+
+        console.log("Test case created");
 
         tokenRes = await axiosClient.get(`${url}/cases/${caseId}/event-triggers/citizen-submit-application`);
         token = tokenRes.data.token;
@@ -90,11 +96,11 @@ module.exports.createCase = async () => {
             data,
             event_token: token,
         });
-        console.log(caseId)
+        console.log(`Test case submitted: ${caseId}`);
         return caseId;
 
     } catch (err) {
-        console.log("could not create account");
+        console.log("could not create case");
     }
 
 };
