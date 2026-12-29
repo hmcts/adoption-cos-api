@@ -12,11 +12,16 @@ module.exports.createCase = async () => {
       "surname": "Test",
       "password": "AdoptionPassword@123",
       "roles": [
-        "caseworker",
-        "caseworker-adoption-caseworker",
-        "caseworker-adoption",
-        "adoption-citizen-user",
-        "citizen"
+        // "caseworker",
+        // "caseworker-adoption-caseworker",
+        // "caseworker-adoption",
+        // "adoption-citizen-user",
+        // "citizen"
+        { "code": "caseworker" },
+        { "code": "caseworker-adoption-caseworker" },
+        { "code": "caseworker-adoption" },
+        { "code": "adoption-citizen-user" },
+        { "code": "citizen" }
       ]
     };
 

@@ -1,4 +1,4 @@
-// const otplib = require('otplib');
+const otplib = require('otplib');
 
 module.exports = {
   s2sUrl: process.env.TEST_S2S_URL,
@@ -7,7 +7,7 @@ module.exports = {
   microservice: process.env.ADOPTION_WEB_MICROSERVICE,
   idamClientId: process.env.ADOPTION_WEB_CLIENT_ID,
   idamClientSecret: process.env.IDAM_CLIENT_SECRET,
-  // oneTimePassword: otplib.authenticator.generate(process.env.S2S_SECRET_WEB),
+  oneTimePassword: otplib.authenticator.generate(process.env.S2S_SECRET_WEB),
 
   redirectUri: 'http://localhost:3001/receiver', //doesn't matter for cos-api
   idamSysUser: {
@@ -25,12 +25,12 @@ module.exports = {
       const headers = new Headers();
       headers.append('Content-Type', 'application/json');
 
-      const rsp = await fetch(`${this.s2sUrl}/testing-support/lease`, {
+      const rsp = await fetch(`${this.s2sUrl}/lease`, {
         method: 'POST',
         headers: headers,
         body: JSON.stringify({
           'microservice': this.microservice,
-          // 'oneTimePassword': this.oneTimePassword
+          'oneTimePassword': this.oneTimePassword
         }),
       });
       if (!rsp.ok) throw new Error(`Fail to get s2s token, ${rsp.status} ${await rsp.text()}`);
@@ -51,17 +51,15 @@ module.exports = {
     headers.append('Content-Type', 'application/json');
     await this.setAdoptionWebIdamHeaders(headers, this.idamSysUser);
 
-    const rsp = await fetch(`${this.idamTestingUrl}/test/idam/users`, {
+    const rsp = await fetch(`${this.idamUrl}/testing-support/accounts`, {
       method: 'POST',
       headers: headers,
       body: JSON.stringify({
         password: user.password,
-        user: {
-          email: user.email,
-          forename: user.forename,
-          surname: user.surname,
-          roleNames: user.roles,
-        }
+        email: user.email,
+        forename: user.forename,
+        surname: user.surname,
+        roles: user.roles
       })
     });
 
