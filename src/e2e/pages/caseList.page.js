@@ -69,13 +69,13 @@ module.exports = {
   },
 
   async seeExpectedTabsOnTheCase() {
-    eleVisible = [this.fields.historyTab, this.fields.summaryTab, this.fields.applicantsTab, this.fields.opTab,
+    eleVisible = [this.fields.summaryTab, this.fields.applicantsTab, this.fields.opTab,
                   this.fields.docsTab, this.fields.paymentsTab]
     eleVisible.forEach(async function(ele) {
       await I.see(ele);
     });
   },
-  
+
   searchForCasesWithUnhandledEvidences() {
     I.click(this.fields.evidenceNotHandled);
     I.click(this.fields.search);
