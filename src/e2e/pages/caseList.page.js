@@ -18,12 +18,12 @@ module.exports = {
     caseList: 'Case list',
     spinner: 'xuilib-loading-spinner',
     firstCaseInCaseList: 'tr:nth-child(1) > td:nth-child(1) > a > ccd-field-read > div > ccd-field-read-label > div > ccd-read-text-field > span',
-    historyTab: '//div[contains(text(), "History")]',
-    summaryTab: '//div[contains(text(), "Summary")]',
-    applicantsTab: '//div[contains(text(), "Applicants")]',
-    opTab: '//div[contains(text(), "Other parties")]',
-    docsTab: '//div[contains(text(), "Documents")]',
-    paymentsTab: '//div[contains(text(), "Payment")]',
+    historyTab: 'History',
+    summaryTab: 'Summary',
+    applicantsTab: 'Applicants',
+    opTab: 'Other parties',
+    docsTab: 'Documents',
+    paymentsTab: 'Payment',
   },
 
   navigate() {
@@ -72,7 +72,7 @@ module.exports = {
     eleVisible = [this.fields.historyTab, this.fields.summaryTab, this.fields.applicantsTab, this.fields.opTab,
                   this.fields.docsTab, this.fields.paymentsTab]
     eleVisible.forEach(async function(ele) {
-      await I.seeElement(ele);
+      await I.see(ele);
     });
   },
   

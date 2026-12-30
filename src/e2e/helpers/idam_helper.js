@@ -15,12 +15,13 @@ module.exports = {
     password: process.env.IDAM_SYSTEM_UPDATE_PASSWORD
   },
 
-  // simple caches
+  // simple caches, as just for short living testing script
   s2sSecret: '',
   userAccessTokens: [],
 
 
   async getS2sToken() {
+    // get token if not in cache
     if (!this.s2sSecret) {
       const headers = new Headers();
       headers.append('Content-Type', 'application/json');
@@ -70,10 +71,16 @@ module.exports = {
   },
 
   async setAdoptionWebIdamHeaders(headers, user) {
-    headers.append('ServiceAuthorization', await this.getS2sToken());
-
-    if (user) {
-      headers.append('Authorization', `Bearer ${await this.oAuthToken(user)}`);
+    if (headers.append && typeof headers.append == 'function') {
+      headers.append('ServiceAuthorization', await this.getS2sToken());
+      if (user) {
+        headers.append('Authorization', `Bearer ${await this.oAuthToken(user)}`);
+      }
+    } else {
+      headers['ServiceAuthorization'] = await this.getS2sToken();
+      if (user) {
+        headers['Authorization'] = `Bearer ${await this.oAuthToken(user)}`;
+      }
     }
     return headers;
   },
@@ -83,6 +90,7 @@ module.exports = {
     if (!user.password) throw new Error('User password is null');
 
     let accessToken = this.userAccessTokens[user.email];
+    // get token if not in cache
     if (!accessToken) {
       const headers = new Headers();
       headers.append("Content-Type", "application/x-www-form-urlencoded");
