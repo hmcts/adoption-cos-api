@@ -3,20 +3,28 @@ const { I } = inject();
 const baseUrl = config.baseUrl;
 module.exports = {
   fields: {
-      username: '#username',
+      email: '#email',
       password: '#password',
-      submitButton: 'input[value="Sign in"]',
+      continueButton: 'form button.govuk-button[type="submit"]',
     },
 
   async loginToExUI(user) {
     console.log('login page signIn');
    // await I.retry(3).goToPage(baseUrl);
-    await I.retry(3).waitForSelector(this.fields.username,60);
-    await I.retry(3).fillField(this.fields.username, user.email);
-    await I.retry(3).fillField(this.fields.password, user.password);
-    await I.retry(3).waitForSelector(this.fields.submitButton);
-    await I.retry(3).click(this.fields.submitButton);
+    this.fillField(this.fields.email, user.email);
+    await this.clickContinue();
+    this.fillField(this.fields.password, user.password);
+    await this.clickContinue();
     await I.wait(5);
   },
 
+  async fillField(field, value) {
+    await I.retry(3).waitForSelector(field,60);
+    await I.retry(3).fillField(field, value);
+  },
+
+  async clickContinue() {
+    await I.retry(3).waitForEnabled(this.fields.continueButton, 10);
+    await I.retry(3).click(this.fields.continueButton);
+  },
 };

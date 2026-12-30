@@ -99,10 +99,7 @@ class SendGridServiceTest {
 
         caseData.setLaDocumentsUploaded(new ArrayList<>());
         caseData.setDocumentsGenerated(new ArrayList<>());
-        caseData.setNewHearings(new ArrayList<>());
 
-        ResponseEntity<Resource> resource = new ResponseEntity<>(
-            new ByteArrayResource(new byte[]{}), HttpStatus.OK);
         when(idamService.retrieveSystemUpdateUserDetails()).thenReturn(new User(
             StringUtils.EMPTY,
             UserDetails.builder().build()

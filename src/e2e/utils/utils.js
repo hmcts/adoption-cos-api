@@ -130,7 +130,6 @@ module.exports = {
         "localAuthorityPhoneNumber": "01234567890",
         "pcqId": "9c04ea3a-c614-4eac-8361-ac75fb59f9dc",
         "placementOrderCourt": "xyz",
-        "isThereAnyOtherPersonWithParentalResponsibility": "Yes",
         "otherParentFirstName": "Other person with parental responsibility Name",
         "otherParentLastName": "Other person with parental responsibility Last",
         "otherParentStillAlive": null,
@@ -153,7 +152,6 @@ module.exports = {
         "otherParentIdentityKnown": null,
         "otherParentRelationShipWithChild": "grandparent",
         "otherParentToBeServed": "Yes",
-        "isOtherParentRepresentedBySolicitor": "No",
         "otherParentSolicitorSolicitorFirm": null,
         "otherParentSolicitorSolicitorRef": null,
         "otherParentSolicitorEmail": null,
@@ -168,25 +166,7 @@ module.exports = {
           "Country": null
         },
         "otherParentSolicitorSolicitorHelpingWithApplication": null,
-        "laDocumentsUploaded": [
-                        {
-                            "id": "1",
-                            "value": {
-                                "documentLink": {
-                                    "document_url": "http://dm-store-aat.service.core-compute-aat.internal/documents/34f6f6e7-abb4-46fd-ab89-95a610f1196a",
-                                    "document_filename": "DAC Accessibility Report WCAG 2.1 for HMCTS Family Adoption Service 2022 Final.pdf",
-                                    "document_binary_url": "http://dm-store-aat.service.core-compute-aat.internal/documents/34f6f6e7-abb4-46fd-ab89-95a610f1196a/binary"
-                                },
-                                "documentDateAdded": "2023-01-24",
-                                "documentComment": "Document description",
-                                "documentType": null,
-                                "documentCategory": null,
-                                "role": "What is their role? For example, first applicant or child's social worker.",
-                                "name": "Add the name of the person who submitted the document.",
-                                "uploadedBy": null
-                            }
-                        }
-                    ],
+        "laDocumentsUploaded": [],
         "hasAnotherAdopAgencyOrLAinXui": "No",
         "birthMotherFirstName": "Birth Mother First Name",
         "birthMotherLastName": "Birth Mother Last Name",
